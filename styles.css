@@ -357,8 +357,21 @@ body::before { content: ""; position: fixed; left: 0; right: 0; bottom: 0; heigh
 .intro__mountains { position: absolute; left: 0; right: 0; bottom: 0; height: 34%; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 500' preserveAspectRatio='none'%3E%3Cpath d='M0 500 L0 177 L19 159 L38 152 L56 121 L75 125 L94 112 L112 96 L131 86 L150 91 L169 100 L188 103 L206 96 L225 121 L244 105 L262 127 L281 137 L300 141 L319 132 L338 144 L356 151 L375 171 L394 176 L412 202 L431 211 L450 226 L469 225 L488 239 L506 233 L525 230 L544 211 L562 210 L581 201 L600 188 L619 176 L638 185 L656 187 L675 188 L694 177 L712 201 L731 194 L750 196 L769 179 L788 186 L806 178 L825 180 L844 170 L862 188 L881 181 L900 196 L919 187 L938 209 L956 198 L975 208 L994 192 L1012 178 L1031 157 L1050 150 L1069 121 L1088 117 L1106 97 L1125 107 L1144 97 L1162 106 L1181 92 L1200 110 L1200 500Z' fill='%238FA88B' fill-opacity='.24' stroke-linejoin='round'/%3E%3Cpath d='M0 500 L0 288 L21 261 L43 260 L64 248 L86 245 L107 234 L129 243 L150 243 L171 242 L193 233 L214 233 L236 212 L257 226 L279 222 L300 236 L321 242 L343 259 L364 270 L386 277 L407 278 L429 283 L450 261 L471 270 L493 254 L514 258 L536 255 L557 254 L579 257 L600 263 L621 251 L643 275 L664 280 L686 280 L707 269 L729 283 L750 271 L771 292 L793 289 L814 316 L836 309 L857 335 L879 345 L900 346 L921 331 L943 335 L964 314 L986 308 L1007 278 L1029 285 L1050 263 L1071 274 L1093 254 L1114 265 L1136 256 L1157 257 L1179 232 L1200 240 L1200 500Z' fill='%23556B45' fill-opacity='.34' stroke-linejoin='round'/%3E%3Cpath d='M0 500 L0 362 L25 373 L50 383 L75 376 L100 392 L125 388 L150 383 L175 374 L200 373 L225 368 L250 374 L275 378 L300 382 L325 375 L350 388 L375 379 L400 388 L425 391 L450 392 L475 394 L500 412 L525 423 L550 428 L575 429 L600 432 L625 416 L650 418 L675 397 L700 402 L725 385 L750 392 L775 376 L800 383 L825 381 L850 375 L875 365 L900 357 L925 352 L950 356 L975 359 L1000 369 L1025 374 L1050 384 L1075 379 L1100 384 L1125 368 L1150 373 L1175 357 L1200 366 L1200 500Z' fill='%23142a21' fill-opacity='.7' stroke-linejoin='round'/%3E%3C/svg%3E") center bottom / 100% 100% no-repeat; }
 
 /* ---------- Dress-code examples ---------- */
-.looks { margin: clamp(40px, 8vw, 64px) auto 0; max-width: 620px; text-align: center; }
-.looks__frame { display: block; padding: 10px; background: #fff; border-radius: 4px; box-shadow: 0 0 0 1px var(--line), 0 0 0 8px var(--ivory), 0 0 0 9px var(--line), 0 30px 60px -24px rgba(30, 58, 47, .3); }
-.looks__frame img { width: 100%; height: auto; border-radius: 2px; }
-.looks figcaption { margin-top: 24px; font-family: var(--serif); font-style: italic; font-size: 20px; color: var(--olive); }
-.looks figcaption small { display: inline-block; margin-top: 6px; font-family: var(--sans); font-style: normal; font-size: 12px; letter-spacing: .08em; color: var(--muted); }
+
+/* ---------- Dress-code looks (cards) ---------- */
+.looks { display: grid; gap: 22px; margin-top: clamp(40px, 8vw, 64px); }
+.look-card { padding: clamp(22px, 5vw, 34px) clamp(16px, 4vw, 28px) clamp(24px, 5vw, 32px); background: var(--ivory); text-align: center; border-radius: 4px; box-shadow: 0 0 0 1px var(--line), inset 0 0 0 6px var(--ivory), inset 0 0 0 7px rgba(30, 58, 47, .12); }
+.look-card:nth-child(2) { background: var(--cream); box-shadow: 0 0 0 1px var(--line), inset 0 0 0 6px var(--cream), inset 0 0 0 7px rgba(30, 58, 47, .12); }
+.look-card h3 { font-size: clamp(30px, 7vw, 38px); color: var(--forest); }
+.look-card__tag { font-size: 11px; letter-spacing: .26em; text-transform: uppercase; color: var(--olive); margin: 6px 0 22px; }
+.look-grid { display: grid; gap: 6px; grid-template-columns: repeat(3, 1fr); }
+.look-grid img { width: 100%; height: auto; mix-blend-mode: multiply; }
+.look-grid--w img:nth-child(n+10), .look-grid--m img:nth-child(n+7) { display: none; }
+.look-card__desc { margin-top: 20px; font-size: 14px; line-height: 1.65; color: var(--muted); max-width: 440px; margin-left: auto; margin-right: auto; }
+@media (min-width: 760px) {
+  .looks { grid-template-columns: 1.25fr 1fr; align-items: start; gap: 24px; }
+  .look-grid--w { grid-template-columns: repeat(5, 1fr); }
+  .look-grid--m { grid-template-columns: repeat(4, 1fr); }
+  .look-grid--w img:nth-child(n+10), .look-grid--m img:nth-child(n+7) { display: block; }
+  .dress .container--narrow { max-width: 1020px; }
+}
