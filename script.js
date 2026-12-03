@@ -146,6 +146,29 @@
     });
   })();
 
+  /* ---------- Lightbox ---------- */
+  (function () {
+    var box = $('#lightbox'), img = $('.lightbox__img', box), closeBtn = $('.lightbox__close', box), scroller = $('.lightbox__scroll', box);
+    var lastFocus = null, hideTimer;
+    function open(src, trigger) {
+      lastFocus = trigger; clearTimeout(hideTimer);
+      img.src = src; box.hidden = false;
+      document.documentElement.classList.add('lb-open');
+      requestAnimationFrame(function () { box.classList.add('is-open'); scroller.scrollLeft = 0; scroller.scrollTop = 0; closeBtn.focus({ preventScroll: true }); });
+    }
+    function close() {
+      if (box.hidden) return;
+      box.classList.remove('is-open');
+      document.documentElement.classList.remove('lb-open');
+      hideTimer = setTimeout(function () { box.hidden = true; }, 420);
+      if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+    }
+    $$('[data-lightbox]').forEach(function (b) { b.addEventListener('click', function () { open(b.getAttribute('data-lightbox'), b); }); });
+    closeBtn.addEventListener('click', close);
+    scroller.addEventListener('click', function (e) { if (e.target !== img) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  })();
+
   /* ---------- RSVP ---------- */
   (function () {
     var form = $('#rsvp-form');
